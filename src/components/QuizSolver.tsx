@@ -40,6 +40,52 @@ interface QuizSolverProps {
 
 const CHOICE_CIRCLES = ['①', '②', '③', '④', '⑤'];
 
+function parseChoiceAnalysisText(raw: string): { isAns: boolean; cleanText: string } {
+  const isAns = raw.includes('[정답]');
+  const cleanText = raw
+    .replace(/^[①②③④⑤1-5][.)\s]*/, '')
+    .replace(/\[정답\]\s*/g, '')
+    .replace(/\*\*/g, '')
+    .trim();
+  return { isAns, cleanText };
+}
+
+function StructuredClue({ clue }: { clue: string }) {
+  const parts = clue.split(/\s*(?:→|=>)\s*/);
+  if (parts.length >= 2) {
+    const target = parts[parts.length - 1];
+    const clues = parts
+      .slice(0, -1)
+      .join(', ')
+      .split(/\s*[,/]\s*/)
+      .filter(Boolean);
+    return (
+      <div className="clue-visual-box">
+        <div className="clue-visual-box__label">사료 핵심 단서</div>
+        <div className="clue-visual-box__flow">
+          <div className="clue-chips">
+            {clues.map((c, idx) => (
+              <span key={idx} className="clue-chip">
+                {c}
+              </span>
+            ))}
+          </div>
+          <span className="clue-arrow" aria-hidden="true">
+            ⇒
+          </span>
+          <span className="clue-target-badge">{target}</span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="clue-visual-box">
+      <div className="clue-visual-box__label">사료 핵심 단서</div>
+      <div style={{ fontSize: '0.86rem', fontWeight: 700 }}>{clue}</div>
+    </div>
+  );
+}
+
 export function QuizSolver({
   eras,
   questions,
@@ -340,7 +386,7 @@ export function QuizSolver({
           })}
         </div>
 
-        {/* Instant Grounded Explanation + 5-Choice Distractor Analysis + Linked Lecture */}
+        {/* Structured Explanation + Clue Chips + Badge Distractor Breakdown */}
         {isGraded && (
           <section className="explanation-panel" aria-live="polite">
             <div className={`result-banner ${isCorrect ? 'result-banner--ok' : 'result-banner--err'}`}>
@@ -353,7 +399,7 @@ export function QuizSolver({
                 ) : (
                   <>
                     <XCircle size={19} aria-hidden="true" />
-                    <span>오답입니다 · 정답은 {CHOICE_CIRCLES[currentQ.answer - 1]}번 (오답노트 자동 저장)</span>
+                    <span>오답 · 정답은 {CHOICE_CIRCLES[currentQ.answer - 1]}번</span>
                   </>
                 )}
               </span>
@@ -367,26 +413,35 @@ export function QuizSolver({
               </button>
             </div>
 
-            <div className="clue-box">사료 핵심 단서: {currentQ.clue}</div>
+            <StructuredClue clue={currentQ.clue} />
 
-            <p style={{ margin: '0 0 0.65rem', fontSize: '0.9rem' }}>
-              {currentQ.explanation}
-            </p>
+            <div className="explanation-summary-box">{currentQ.explanation}</div>
 
-            <div className="section-label" style={{ marginBlockStart: '0.75rem' }}>
-              ①~⑤ 선지별 전수 오답 해부
+            <div className="section-label" style={{ marginBlockStart: '0.8rem' }}>
+              ①~⑤ 선지별 전수 해부
             </div>
             <ul className="distractor-list">
-              {currentQ.choiceAnalyses.map((analysis, idx) => (
-                <li
-                  key={idx}
-                  className={`distractor-item ${
-                    idx + 1 === currentQ.answer ? 'distractor-item--ans' : ''
-                  }`}
-                >
-                  {analysis}
-                </li>
-              ))}
+              {currentQ.choiceAnalyses.map((analysis, idx) => {
+                const { isAns, cleanText } = parseChoiceAnalysisText(analysis);
+                return (
+                  <li
+                    key={idx}
+                    className={`distractor-row ${isAns ? 'distractor-row--ans' : ''}`}
+                  >
+                    <div className="distractor-row__head">
+                      <span className="distractor-row__num">{idx + 1}</span>
+                      <span
+                        className={`distractor-row__pill ${
+                          isAns ? 'distractor-row__pill--ans' : ''
+                        }`}
+                      >
+                        {isAns ? '정답' : '오답'}
+                      </span>
+                    </div>
+                    <span className="distractor-row__text">{cleanText}</span>
+                  </li>
+                );
+              })}
             </ul>
 
             {linkedLecture && (
@@ -398,7 +453,7 @@ export function QuizSolver({
               >
                 <BookOpen size={17} aria-hidden="true" />
                 <span>
-                  최태성 {linkedLecture.chapterLabel} ({linkedLecture.title}) 노트 바로 복습
+                  최태성 {linkedLecture.chapterLabel} · {linkedLecture.title} 도해 노트 보기
                 </span>
               </button>
             )}

@@ -1,6 +1,28 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+function hasRawMarkdown(str = '') {
+  return /\*\*|__|###|`/.test(str);
+}
+
+function checkNoMarkdownInObject(obj, pathLabel, errors) {
+  if (typeof obj === 'string') {
+    if (hasRawMarkdown(obj)) {
+      errors.push(`${pathLabel} contains raw markdown syntax (**, __, ###, or backtick): "${obj.slice(0, 60)}..."`);
+    }
+    return;
+  }
+  if (Array.isArray(obj)) {
+    obj.forEach((item, idx) => checkNoMarkdownInObject(item, `${pathLabel}[${idx}]`, errors));
+    return;
+  }
+  if (obj && typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj)) {
+      checkNoMarkdownInObject(v, `${pathLabel}.${k}`, errors);
+    }
+  }
+}
+
 async function verify() {
   const errors = [];
 
@@ -24,6 +46,23 @@ async function verify() {
       if (!lec.youtubeId || !lec.title || !lec.storySections?.length) {
         errors.push(`[Lecture ${lec.id}] Missing youtubeId, title, or storySections`);
       }
+      for (const [sIdx, sec] of (lec.storySections || []).entries()) {
+        if (!sec.heading || !sec.context || !Array.isArray(sec.points) || !sec.points.length) {
+          errors.push(
+            `[Lecture ${lec.id} section ${sIdx}] Must have heading, context, and non-empty points[]`
+          );
+        }
+        for (const pt of sec.points || []) {
+          if (!pt.label || !pt.text) {
+            errors.push(`[Lecture ${lec.id} section ${sIdx}] Point missing label or text`);
+          }
+        }
+        if (sec.diagram) {
+          if (!['flow', 'vs'].includes(sec.diagram.type) || !sec.diagram.items?.length) {
+            errors.push(`[Lecture ${lec.id} section ${sIdx}] Invalid diagram structure`);
+          }
+        }
+      }
       if (!lec.summaryTable?.headers?.length || !lec.summaryTable?.rows?.length) {
         errors.push(`[Lecture ${lec.id}] Missing summaryTable`);
       }
@@ -39,6 +78,8 @@ async function verify() {
           `[Lecture ${lec.id}] Invalid boardTimestampSec (${lec.boardTimestampSec} vs duration ${lec.durationSec})`
         );
       }
+
+      checkNoMarkdownInObject(lec, `[Lecture ${lec.id}]`, errors);
     }
   }
 
@@ -79,9 +120,7 @@ async function verify() {
       }
 
       if (!lectureIds.has(q.linkedLectureId)) {
-        errors.push(
-          `[Question ${q.id}] Unknown linkedLectureId: ${q.linkedLectureId}`
-        );
+        errors.push(`[Question ${q.id}] Unknown linkedLectureId: ${q.linkedLectureId}`);
       }
 
       const imgPath = path.resolve('public', q.imageUrl || '');
@@ -90,6 +129,18 @@ async function verify() {
       } catch {
         errors.push(`[Question ${q.id}] Missing cropped image file: public/${q.imageUrl}`);
       }
+
+      // Ensure explanation/clue/choiceAnalyses have no raw markdown
+      checkNoMarkdownInObject(
+        {
+          subTopic: q.subTopic,
+          clue: q.clue,
+          explanation: q.explanation,
+          choiceAnalyses: q.choiceAnalyses,
+        },
+        `[Question ${q.id}]`,
+        errors
+      );
     }
   }
 
@@ -99,7 +150,7 @@ async function verify() {
     for (const e of errors) console.error(' -', e);
     process.exit(1);
   }
-  console.log('ALL DATA CHECKS PASSED (0 errors)!');
+  console.log('ALL DATA & CLEAN FORMATTING CHECKS PASSED (0 errors)!');
 }
 
 verify().catch((err) => {

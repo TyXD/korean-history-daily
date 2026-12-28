@@ -8,7 +8,12 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "청동기 시대",
-    "keywords": ["청동기", "화순 고인돌", "계급 발생", "청동 방울"],
+    "keywords": [
+      "청동기",
+      "화순 고인돌",
+      "계급 발생",
+      "청동 방울"
+    ],
     "linkedLectureId": "lec-2-2",
     "imageUrl": "exam-crops/round-80/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 가장 적절한 것은?",
@@ -39,7 +44,13 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "고구려 (여러 나라의 성장)",
-    "keywords": ["고구려", "대로·패자", "고추가", "절노부·연노부", "서옥제"],
+    "keywords": [
+      "고구려",
+      "대로·패자",
+      "고추가",
+      "절노부·연노부",
+      "서옥제"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-80/q02.webp",
     "questionText": "다음 자료에 해당하는 나라에 대한 설명으로 옳은 것은?",
@@ -70,7 +81,13 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "구석기 시대",
-    "keywords": ["구석기", "웅기 굴포리", "공주 석장리", "주먹도끼", "뗀석기"],
+    "keywords": [
+      "구석기",
+      "웅기 굴포리",
+      "공주 석장리",
+      "주먹도끼",
+      "뗀석기"
+    ],
     "linkedLectureId": "lec-2-1",
     "imageUrl": "exam-crops/round-79/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 옳은 것은?",
@@ -101,7 +118,15 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "부여와 동예",
-    "keywords": ["부여", "영고", "형사취수제", "동예", "책화", "족외혼", "단궁·과하마·반어피"],
+    "keywords": [
+      "부여",
+      "영고",
+      "형사취수제",
+      "동예",
+      "책화",
+      "족외혼",
+      "단궁·과하마·반어피"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-79/q02.webp",
     "questionText": "(가), (나) 나라에 대한 설명으로 옳은 것은?",
@@ -132,7 +157,13 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "신석기 시대",
-    "keywords": ["신석기", "여수 안도 패총", "덧무늬 토기", "빗살무늬 토기", "가락바퀴와 뼈바늘"],
+    "keywords": [
+      "신석기",
+      "여수 안도 패총",
+      "덧무늬 토기",
+      "빗살무늬 토기",
+      "가락바퀴와 뼈바늘"
+    ],
     "linkedLectureId": "lec-2-1",
     "imageUrl": "exam-crops/round-78/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 가장 적절한 것은?",
@@ -163,7 +194,13 @@
     "points": 3,
     "eraId": "era-1-prehistoric",
     "subTopic": "고조선의 변천 순서",
-    "keywords": ["고조선", "연나라 진개", "위만조선", "진번·임둔 복속", "우거왕·한 무제"],
+    "keywords": [
+      "고조선",
+      "연나라 진개",
+      "위만조선",
+      "진번·임둔 복속",
+      "우거왕·한 무제"
+    ],
     "linkedLectureId": "lec-3-1",
     "imageUrl": "exam-crops/round-78/q02.webp",
     "questionText": "(가)~(다) 학생이 발표한 내용을 일어난 순서대로 옳게 나열한 것은?",
@@ -194,7 +231,14 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "삼한과 부여",
-    "keywords": ["삼한", "천군", "소도", "5월제", "부여", "영고"],
+    "keywords": [
+      "삼한",
+      "천군",
+      "소도",
+      "5월제",
+      "부여",
+      "영고"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-78/q03.webp",
     "questionText": "(가), (나) 나라에 대한 설명으로 옳은 것은?",
@@ -225,7 +269,14 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "청동기 시대",
-    "keywords": ["청동기", "여주 흔암리", "민무늬 토기", "반달 돌칼", "탄화미", "고인돌"],
+    "keywords": [
+      "청동기",
+      "여주 흔암리",
+      "민무늬 토기",
+      "반달 돌칼",
+      "탄화미",
+      "고인돌"
+    ],
     "linkedLectureId": "lec-2-2",
     "imageUrl": "exam-crops/round-77/q01.webp",
     "questionText": "밑줄 그은 '이 시대'의 생활 모습으로 가장 적절한 것은?",
@@ -256,7 +307,13 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "고조선",
-    "keywords": ["고조선", "우거왕", "섭하 사건", "한 무제 침공", "범금 8조"],
+    "keywords": [
+      "고조선",
+      "우거왕",
+      "섭하 사건",
+      "한 무제 침공",
+      "범금 8조"
+    ],
     "linkedLectureId": "lec-3-1",
     "imageUrl": "exam-crops/round-77/q02.webp",
     "questionText": "(가) 나라에 대한 설명으로 옳은 것은?",
@@ -287,7 +344,12 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "동예",
-    "keywords": ["동예", "단궁·과하마·반어피", "무천", "책화"],
+    "keywords": [
+      "동예",
+      "단궁·과하마·반어피",
+      "무천",
+      "책화"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-77/q03.webp",
     "questionText": "밑줄 그은 ‘이 나라’에 대한 탐구 활동으로 가장 적절한 것은?",
@@ -318,7 +380,12 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "구석기 시대",
-    "keywords": ["구석기", "연천 전곡리", "주먹도끼", "동굴·막집"],
+    "keywords": [
+      "구석기",
+      "연천 전곡리",
+      "주먹도끼",
+      "동굴·막집"
+    ],
     "linkedLectureId": "lec-2-1",
     "imageUrl": "exam-crops/round-76/q01.webp",
     "questionText": "밑줄 그은 ‘이 시대’의 생활 모습으로 옳은 것은?",
@@ -349,7 +416,13 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "고구려 (여러 나라의 성장)",
-    "keywords": ["고구려", "계루부", "상가·대로·패자", "서옥제", "동맹"],
+    "keywords": [
+      "고구려",
+      "계루부",
+      "상가·대로·패자",
+      "서옥제",
+      "동맹"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-76/q02.webp",
     "questionText": "다음 검색창에 들어갈 국가에 대한 설명으로 가장 적절한 것은?",
@@ -380,7 +453,13 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "청동기 시대",
-    "keywords": ["청동기", "부여 송국리", "송국리형 토기", "비파형 동검", "고인돌"],
+    "keywords": [
+      "청동기",
+      "부여 송국리",
+      "송국리형 토기",
+      "비파형 동검",
+      "고인돌"
+    ],
     "linkedLectureId": "lec-2-2",
     "imageUrl": "exam-crops/round-75/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 가장 적절한 것은?",
@@ -411,7 +490,13 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "고조선 (위만 집권)",
-    "keywords": ["고조선", "준왕", "위만조선", "우거왕", "왕검성"],
+    "keywords": [
+      "고조선",
+      "준왕",
+      "위만조선",
+      "우거왕",
+      "왕검성"
+    ],
     "linkedLectureId": "lec-3-1",
     "imageUrl": "exam-crops/round-75/q02.webp",
     "questionText": "(가), (나) 사이의 시기에 있었던 사실로 옳은 것은?",
@@ -442,7 +527,13 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "신석기 시대",
-    "keywords": ["신석기", "서울 암사동", "빗살무늬 토기", "갈돌과 갈판", "농경과 목축"],
+    "keywords": [
+      "신석기",
+      "서울 암사동",
+      "빗살무늬 토기",
+      "갈돌과 갈판",
+      "농경과 목축"
+    ],
     "linkedLectureId": "lec-2-1",
     "imageUrl": "exam-crops/round-74/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 가장 적절한 것은?",
@@ -473,7 +564,12 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "고조선",
-    "keywords": ["고조선", "강화 참성단", "단군왕검", "상·대부·장군"],
+    "keywords": [
+      "고조선",
+      "강화 참성단",
+      "단군왕검",
+      "상·대부·장군"
+    ],
     "linkedLectureId": "lec-3-1",
     "imageUrl": "exam-crops/round-74/q02.webp",
     "questionText": "밑줄 그은 ‘이 나라’에 대한 설명으로 옳은 것은?",
@@ -504,7 +600,13 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "청동기 시대",
-    "keywords": ["청동기", "부여 송국리", "비파형 동검", "민무늬 토기", "반달 돌칼"],
+    "keywords": [
+      "청동기",
+      "부여 송국리",
+      "비파형 동검",
+      "민무늬 토기",
+      "반달 돌칼"
+    ],
     "linkedLectureId": "lec-2-2",
     "imageUrl": "exam-crops/round-73/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 옳은 것은?",
@@ -535,7 +637,14 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "옥저와 삼한",
-    "keywords": ["옥저", "삼로", "가족 공동 목곽", "삼한", "신지·읍차", "소도"],
+    "keywords": [
+      "옥저",
+      "삼로",
+      "가족 공동 목곽",
+      "삼한",
+      "신지·읍차",
+      "소도"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-73/q04.webp",
     "questionText": "(가), (나) 나라에 대한 설명으로 옳은 것은?",
@@ -566,7 +675,14 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "청동기 시대",
-    "keywords": ["청동기", "여주 흔암리", "탄화미", "민무늬 토기", "반달 돌칼", "고인돌"],
+    "keywords": [
+      "청동기",
+      "여주 흔암리",
+      "탄화미",
+      "민무늬 토기",
+      "반달 돌칼",
+      "고인돌"
+    ],
     "linkedLectureId": "lec-2-2",
     "imageUrl": "exam-crops/round-72/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 옳은 것은?",
@@ -597,7 +713,14 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "고조선",
-    "keywords": ["고조선", "한 무제 침략", "상·대부·장군", "중계 무역", "범금 8조", "왕검성"],
+    "keywords": [
+      "고조선",
+      "한 무제 침략",
+      "상·대부·장군",
+      "중계 무역",
+      "범금 8조",
+      "왕검성"
+    ],
     "linkedLectureId": "lec-3-1",
     "imageUrl": "exam-crops/round-72/q02.webp",
     "questionText": "밑줄 그은 ‘이 나라’에 대한 탐구 활동으로 가장 적절한 것은?",
@@ -628,7 +751,13 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "구석기 시대",
-    "keywords": ["구석기", "연천 전곡리", "주먹도끼", "뗀석기", "동굴·바위 그늘"],
+    "keywords": [
+      "구석기",
+      "연천 전곡리",
+      "주먹도끼",
+      "뗀석기",
+      "동굴·바위 그늘"
+    ],
     "linkedLectureId": "lec-2-1",
     "imageUrl": "exam-crops/round-71/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 옳은 것은?",
@@ -659,7 +788,12 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "부여",
-    "keywords": ["부여", "1책 12법", "우제점법", "사출도"],
+    "keywords": [
+      "부여",
+      "1책 12법",
+      "우제점법",
+      "사출도"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-71/q02.webp",
     "questionText": "다음 검색창에 들어갈 나라에 대한 설명으로 옳은 것은?",
@@ -690,7 +824,12 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "청동기 시대",
-    "keywords": ["청동기", "비파형 동검", "계급 발생", "고인돌"],
+    "keywords": [
+      "청동기",
+      "비파형 동검",
+      "계급 발생",
+      "고인돌"
+    ],
     "linkedLectureId": "lec-2-2",
     "imageUrl": "exam-crops/round-70/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 가장 적절한 것은?",
@@ -721,7 +860,11 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "동예",
-    "keywords": ["동예", "단궁·과하마·반어피", "무천"],
+    "keywords": [
+      "동예",
+      "단궁·과하마·반어피",
+      "무천"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-70/q02.webp",
     "questionText": "(가) 나라에 대한 설명으로 옳은 것은?",
@@ -752,7 +895,12 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "신석기 시대",
-    "keywords": ["신석기", "동삼동 패총", "빗살무늬 토기", "가락바퀴와 뼈바늘"],
+    "keywords": [
+      "신석기",
+      "동삼동 패총",
+      "빗살무늬 토기",
+      "가락바퀴와 뼈바늘"
+    ],
     "linkedLectureId": "lec-2-1",
     "imageUrl": "exam-crops/round-69/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 가장 적절한 것은?",
@@ -783,7 +931,15 @@
     "points": 3,
     "eraId": "era-1-prehistoric",
     "subTopic": "동예와 삼한",
-    "keywords": ["동예", "후·읍군·삼로", "무천", "책화", "삼한", "천군", "신지·읍차"],
+    "keywords": [
+      "동예",
+      "후·읍군·삼로",
+      "무천",
+      "책화",
+      "삼한",
+      "천군",
+      "신지·읍차"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-69/q03.webp",
     "questionText": "(가), (나) 나라에 대한 설명으로 옳은 것을 <보기>에서 고른 것은?",
@@ -814,7 +970,12 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "청동기 시대",
-    "keywords": ["청동기", "고창 고인돌", "계급 발생", "반달 돌칼"],
+    "keywords": [
+      "청동기",
+      "고창 고인돌",
+      "계급 발생",
+      "반달 돌칼"
+    ],
     "linkedLectureId": "lec-2-2",
     "imageUrl": "exam-crops/round-68/q01.webp",
     "questionText": "(가) 시대의 생활 모습에 대한 설명으로 옳은 것은?",
@@ -845,7 +1006,12 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "고조선 (위만조선)",
-    "keywords": ["위만조선", "준왕 축출", "왕검성", "진번·임둔 복속"],
+    "keywords": [
+      "위만조선",
+      "준왕 축출",
+      "왕검성",
+      "진번·임둔 복속"
+    ],
     "linkedLectureId": "lec-3-1",
     "imageUrl": "exam-crops/round-68/q02.webp",
     "questionText": "(가)에 들어갈 내용으로 가장 적절한 것은?",
@@ -876,7 +1042,12 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "부여",
-    "keywords": ["부여", "은력 정월", "영고", "사출도"],
+    "keywords": [
+      "부여",
+      "은력 정월",
+      "영고",
+      "사출도"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-68/q03.webp",
     "questionText": "다음 자료에 해당하는 나라에 대한 설명으로 옳은 것은?",
@@ -907,7 +1078,13 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "청동기 시대",
-    "keywords": ["청동기", "울주 검단리", "환호", "고인돌", "비파형 동검"],
+    "keywords": [
+      "청동기",
+      "울주 검단리",
+      "환호",
+      "고인돌",
+      "비파형 동검"
+    ],
     "linkedLectureId": "lec-2-2",
     "imageUrl": "exam-crops/round-67/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 옳은 것은?",
@@ -938,7 +1115,13 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "여러 나라의 제천 행사",
-    "keywords": ["제천 행사", "부여 영고", "고구려 동맹", "동예 무천", "삼한 5월·10월제"],
+    "keywords": [
+      "제천 행사",
+      "부여 영고",
+      "고구려 동맹",
+      "동예 무천",
+      "삼한 5월·10월제"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-67/q02.webp",
     "questionText": "(가)~(라)에 들어갈 내용으로 옳은 것을 <보기>에서 고른 것은?",
@@ -969,7 +1152,13 @@
     "points": 1,
     "eraId": "era-1-prehistoric",
     "subTopic": "구석기 시대",
-    "keywords": ["구석기", "공주 석장리", "주먹도끼", "뗀석기", "동굴·막집"],
+    "keywords": [
+      "구석기",
+      "공주 석장리",
+      "주먹도끼",
+      "뗀석기",
+      "동굴·막집"
+    ],
     "linkedLectureId": "lec-2-1",
     "imageUrl": "exam-crops/round-66/q01.webp",
     "questionText": "(가) 시대의 생활 모습으로 옳은 것은?",
@@ -1000,7 +1189,13 @@
     "points": 2,
     "eraId": "era-1-prehistoric",
     "subTopic": "옥저",
-    "keywords": ["옥저", "대군왕 없음", "삼로", "가족 공동 목곽", "민며느리제"],
+    "keywords": [
+      "옥저",
+      "대군왕 없음",
+      "삼로",
+      "가족 공동 목곽",
+      "민며느리제"
+    ],
     "linkedLectureId": "lec-3-2",
     "imageUrl": "exam-crops/round-66/q02.webp",
     "questionText": "다음 자료에 해당하는 나라에 대한 설명으로 옳은 것은?",

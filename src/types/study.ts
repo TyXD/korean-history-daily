@@ -33,10 +33,28 @@ export interface CurriculumVideo {
   eraId: EraId | null;
 }
 
+export interface FlowDiagramItem {
+  badge: string;
+  title: string;
+  sub?: string;
+}
+
+export interface FlowDiagram {
+  title: string;
+  type: 'flow' | 'vs';
+  items: FlowDiagramItem[];
+}
+
+export interface StructuredPoint {
+  label: string;
+  text: string;
+}
+
 export interface StorySection {
   heading: string;
-  body: string;
-  highlight?: string;
+  context: string;
+  diagram?: FlowDiagram;
+  points: StructuredPoint[];
 }
 
 export interface SummaryTable {

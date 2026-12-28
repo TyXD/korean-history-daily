@@ -1,0 +1,7 @@
+node_modules/
+dist/
+data/raw/exams/pdfs/
+data/raw/exams/qbank-res.html
+.env
+.env.local
+.DS_Store

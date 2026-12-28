@@ -1,0 +1,377 @@
+[
+  {
+    "round": 81,
+    "year": 2026,
+    "writtenDate": "2026-11-28",
+    "pstUnqNo": 5283,
+    "title": "제81회 한국사능력검정시험 심화 문제지 및 정답표",
+    "examPdf": {
+      "fileName": "81회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/Vk1YX05ZUTRzM041bDdyU0lTeVdVOVJUc0l5d251Vkd1Q3laTk1oNVdrZWQ?download=1"
+    },
+    "answerPdf": {
+      "fileName": "81회 심화_정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/cHlNMXNLb1JDd0dtX0ZjYlktR1NUYUh5N0EyVk9CSkItMG9TeDM4SGlSR2k?download=1"
+    }
+  },
+  {
+    "round": 80,
+    "year": 2026,
+    "writtenDate": "2026-10-17",
+    "pstUnqNo": 5281,
+    "title": "제80회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "80회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/aWFUY19DQ0haM1ZienE3VS1XQURMSUVNREJ1blRZUXYyeHVOUGVGSk51SGY?download=1"
+    },
+    "answerPdf": null,
+    "hasStructuredApi": true
+  },
+  {
+    "round": 79,
+    "year": 2026,
+    "writtenDate": "2026-08-09",
+    "pstUnqNo": 5280,
+    "title": "제79회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "79회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/Uy1EaDljMXFIeXA4Nm0xWXk5NHJMWldobEZ6MG43M2gtSjJnNXhlbkNrMXo?download=1"
+    },
+    "answerPdf": null,
+    "hasStructuredApi": true
+  },
+  {
+    "round": 78,
+    "year": 2026,
+    "writtenDate": "2026-05-23",
+    "pstUnqNo": 5277,
+    "title": "제78회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "78회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/NDkyZ1hVVjEtTWdpY2ZnMmozQ1ZiSUZ5UkhiUktSZ2c4bkZ2N1BQa2kzZmk?download=1"
+    },
+    "answerPdf": null,
+    "hasStructuredApi": true
+  },
+  {
+    "round": 77,
+    "year": 2026,
+    "writtenDate": "2026-02-07",
+    "pstUnqNo": 5275,
+    "title": "제77회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "77회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/ZDNCV091R1JGNXgtSUgzOVNxQmR1QjcwNDlEdjlPTGEzd2lpRUJmWFdudHI?download=1"
+    },
+    "answerPdf": null,
+    "hasStructuredApi": true
+  },
+  {
+    "round": 76,
+    "year": 2025,
+    "writtenDate": "2025-10-18",
+    "pstUnqNo": 5273,
+    "title": "제76회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "76회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/QTRBUnNmaWhjenl3SHo1UlYtY21vSThjQ2R6U21Db3JQWUQtbkJwQlNvREY?download=1"
+    },
+    "answerPdf": null,
+    "hasStructuredApi": true
+  },
+  {
+    "round": 75,
+    "year": 2025,
+    "writtenDate": "2025-08-09",
+    "pstUnqNo": 5271,
+    "title": "제75회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "제75회 심화 문제지.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/RDA1U2tUeDVHcy1pZnE3T0h0TWYyaUJVbE96R05ZSHd2eHpZajVCNVpDSUM?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제75회 심화 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/ZzRJTkp6bGY2Vk1ZTjNsamVaYTY5MjV5MmJfMy0wZ0xKX01KUkRPWGxuZ28?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 74,
+    "year": 2025,
+    "writtenDate": "2025-05-24",
+    "pstUnqNo": 5270,
+    "title": "제74회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "74회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/MmY5MTRXN3pfRlRud0lyTGtZTWxGS1UyNlBheWVMTk1VeGxacldJaldsX0o?download=1"
+    },
+    "answerPdf": {
+      "fileName": "74회 심화 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/UUZ6Z1pTVGY2bnlIVk1rdW14RW8wWThDWmZOamUzRi1jS2p3cnVub3pjdkg?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 73,
+    "year": 2025,
+    "writtenDate": "2025-02-16",
+    "pstUnqNo": 5269,
+    "title": "제73회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "73회 심화 문제지.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/c3o4SUNsVWlzck4tY0VMQlBfWjNmQmViazI3T1VHTlQyQUt4akRKdzZXZlg?download=1"
+    },
+    "answerPdf": {
+      "fileName": "73회 심화 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/ODV5T0kwdGdOM2FmejhVVnNHRjk4a1R0UEZha0pqelBhNXl3d1lqMHdYQ0c?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 72,
+    "year": 2024,
+    "writtenDate": "2024-10-20",
+    "pstUnqNo": 5266,
+    "title": "제72회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "제72회 심화 문제지.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/a2FLQTcxQWlIc204VUdZYmtNOWt6WVY1MU1GZXBjV3FMMHkycFptckwwU2w?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제72회 심화 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/clpxcndOYWJ1WGVOaTMyS0VMWGRfWDlOaUxvRGxzcE5ELU1EczZZT1J5bmQ?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 71,
+    "year": 2024,
+    "writtenDate": "2024-08-10",
+    "pstUnqNo": 5264,
+    "title": "제71회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "71회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/Z2g0ZENwSGdYNUJwRzFzeVBrUVh0YWNXS2R4Ymt4dXB0VHg4azZ5MlJVUnc?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제71회 심화 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/X2hfX1pMNWk3clFlX1dZSUtCSTEyYUpDeC1vU0VNQk9TamdyakJvMEhqdFk?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 70,
+    "year": 2024,
+    "writtenDate": "2024-05-25",
+    "pstUnqNo": 5262,
+    "title": "제70회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "70회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/ckZhOUUtNTVRNlA1UGI5OW0wb2kzSDVPWG53cHhXWmdwaFZWRkk5cHlERkM?download=1"
+    },
+    "answerPdf": {
+      "fileName": "70회 한국사_정답지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/ekg1TThnZ2hRVUQzN3lmdktSYmYtS0JsWlMxUU5JQTVMOFBrbWVWQ3MtRno?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 69,
+    "year": 2024,
+    "writtenDate": "2024-02-17",
+    "pstUnqNo": 5260,
+    "title": "제69회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "69회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/VHFobzhsVExCZnR1ems3ZjJFZjRrd0pWRFZFR0xwcnFuSVlJOWtOeUhhSGc?download=1"
+    },
+    "answerPdf": {
+      "fileName": "69회 한국사_정답표(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/RTFDMzVsX2FxSHhRS0M2OWlmRUJGbG5iQWM3TE1tU1k2VWRJNGJDWEpUdFY?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 68,
+    "year": 2023,
+    "writtenDate": "2023-12-02",
+    "pstUnqNo": 5259,
+    "title": "제68회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "68회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/VjdkdXp6Y1Y0Ql9xRzNUdzgycVV0X1VEVFZuQnpaMTFlblE3dHVEd3N5X1E?download=1"
+    },
+    "answerPdf": {
+      "fileName": "68회 한국사_정답표(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/QngzZFFoWlROWVA3QkpURm5OR1RlMTRVZWhJbUxMM1hZQWkxbVo2czlxYjQ?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 67,
+    "year": 2023,
+    "writtenDate": "2023-10-21",
+    "pstUnqNo": 5257,
+    "title": "제67회 한국사능력검정시험 심화 시험지와 정답표",
+    "examPdf": {
+      "fileName": "67회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/eHZ4cFF3M3N5UkhZVzF4OGFKRWJ6emJKeUZVSWFhMXB1dWtyb1d5cEs5YV8?download=1"
+    },
+    "answerPdf": {
+      "fileName": "67회 한국사_정답표(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/Vk5fcXFvcmFYVFo2Ulc1RHR3QnhPYWlVVmtvemo3R25SX2VkdXJPeV9EODk?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 66,
+    "year": 2023,
+    "writtenDate": "2023-08-13",
+    "pstUnqNo": 5256,
+    "title": "제66회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "66회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/UndvTXBycURFb3ZwaG4zUVotUzBSVkw3VmRIRG1PUExEUlN2ajVvX2xMT0s?download=1"
+    },
+    "answerPdf": {
+      "fileName": "66회 한국사_정답표(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/ekV6SE16alBuZ1dTbDc2dFE4VHJaOE81WHQ1VGc3RFFrcksxbnNPSFJBTXc?download=1"
+    },
+    "hasStructuredApi": true
+  },
+  {
+    "round": 65,
+    "year": 2023,
+    "writtenDate": "2023-06-17",
+    "pstUnqNo": 5254,
+    "title": "제65회 한국사능력검정시험 심화 문제지 및 정답표",
+    "examPdf": {
+      "fileName": "제65회 한국사능력검정시험 심화 문제지.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/TGpnNml4YkxFQ2JfaW9mVWxiVllsQTh4YmE4cGVPOExrZjQ2M1R4c0tBQlI?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제65회 한국사능력검정시험 심화 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/YUpqakhwWGgwRkdSUkpGS3VLRFpReF9PS2lGcjBJeTUweVY3MEVlLUFjdW8?download=1"
+    }
+  },
+  {
+    "round": 64,
+    "year": 2023,
+    "writtenDate": "2023-04-15",
+    "pstUnqNo": 5253,
+    "title": "제64회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "64회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/ZVR2SnRpVnhiMkFMSVJleTBaR3FrU2NFdEJZazhvclpiaDljYnpENzJvcVo?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제64회 심화 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/dW4wV1NyUzE1NWJoRDRQUXdFTWY1UTJNWVQ3WkdjOTdzOGVOUkhlVUZLWnU?download=1"
+    }
+  },
+  {
+    "round": 63,
+    "year": 2023,
+    "writtenDate": "2023-02-21",
+    "pstUnqNo": 5251,
+    "title": "제63회 한국사능력검정시험 심화 문제지와 정답(정정 게시)",
+    "examPdf": {
+      "fileName": "63회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/Wk4yQllTYnk3a0w4elVLcWFQeDlibGFRZkpGQTE4bnlYTlF2cF9TN2xUaU4?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제63회 한국사능력검정시험 심화 정답표(정정).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/N2dtZU9FSERQQkYyVVNEdUgySGFlZ0FGLXJvR1hBbHFaV0Q4SVFMTTBFOGU?download=1"
+    }
+  },
+  {
+    "round": 62,
+    "year": 2022,
+    "writtenDate": "2022-12-03",
+    "pstUnqNo": 5247,
+    "title": "제62회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "62회 한국사능력검정시험 문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/Z2RJTE56ckg2MlAzVC05UXZSWTB6S2NwNXViMGJ3TmRCMGRzeDBuM29nN0k?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제62회 한국사능력검정시험(심화) 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/VDdVeWxsSXhVRUdHdjJTaHBIenJHQWhlVDI5QnJ5UGNJcXdSSUdKMG94ZHo?download=1"
+    }
+  },
+  {
+    "round": 61,
+    "year": 2022,
+    "writtenDate": "2022-10-22",
+    "pstUnqNo": 5245,
+    "title": "제61회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "61회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/eFNsYnRWUmd4eWI5LVF5Wkg0NEFIVXZrR0RpM3BiUUxHMFNNSmJMLTRVb3o?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제61회 한국사능력검정시험 정답표(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/YjNwdXpLTlVDcmNGWnNtTzZFbGtyaE94V2drbWlJOEU0VHNrd2Njb0NWaEs?download=1"
+    }
+  },
+  {
+    "round": 60,
+    "year": 2022,
+    "writtenDate": "2022-08-06",
+    "pstUnqNo": 5243,
+    "title": "제60회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "60회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/SnB2Z0xRN3hKWGpzOVdZdWc5SHVFNTNJYmw3eE5BNU5jcnJ4b1ZMTDZGSkQ?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제60회 정답표(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/b3BXV0hUQ0FzbkdEd0xmZDRRTGtRRGExRDB2aWk1SllCb1ROT1RrT281M2U?download=1"
+    }
+  },
+  {
+    "round": 59,
+    "year": 2022,
+    "writtenDate": "2022-06-11",
+    "pstUnqNo": 5242,
+    "title": "제59회 한국사능력검정시험 심화 문제지와 정답지",
+    "examPdf": {
+      "fileName": "59회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/QTF2VEpJYmtBUnhlenpGalF0WVpqTTFLZU82bFdYckZlbDRSNVFvaU11SFE?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제59회 심화 정답표(공개용).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/N3pZYVJ5U3hIY1p2cTVUUDM5TGJKLXB3Z290VWU2YXJ1bXhBeGhoWnRZYU0?download=1"
+    }
+  },
+  {
+    "round": 58,
+    "year": 2022,
+    "writtenDate": "2022-04-10",
+    "pstUnqNo": 5240,
+    "title": "제58회 한국사능력검정시험 심화 문제지와 정답표",
+    "examPdf": {
+      "fileName": "58회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/VXY2aldnd2E3a1ZlR1ZxOHJYYWpuSWs0ZGhING5Ra1k2VkxRa1BKQnpmUEw?download=1"
+    },
+    "answerPdf": {
+      "fileName": "58회 심화 정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/N2dxRk5ZZDNxSndoeW8xVFVTUjBwUlZCaWM3MzRyY1NWalhkMHFCWmhtdWk?download=1"
+    }
+  },
+  {
+    "round": 57,
+    "year": 2022,
+    "writtenDate": "2022-02-12",
+    "pstUnqNo": 5238,
+    "title": "제57회 한국사능력검정시험 심화 문제지와 정답",
+    "examPdf": {
+      "fileName": "57회 한국사_문제지(심화).pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/dEVFSkI5UUxuOE5qQ2tWbEkydjlBMGhWVXVRc051UUFra21TUTZqbmNsbjc?download=1"
+    },
+    "answerPdf": {
+      "fileName": "제57회_심화_정답표.pdf",
+      "url": "https://www.historyexam.go.kr/api/site/files/Sk41cDBKT053ekF2dDloS0VraHNIZUtHS2ViVnFWMkl5WFJTLWNYTmtfQWo?download=1"
+    }
+  }
+]

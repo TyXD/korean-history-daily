@@ -8,10 +8,11 @@ import {
   ExternalLink,
   ArrowRight,
 } from 'lucide-react';
-import type { LectureNote } from '../types/study';
+import type { EraId, EraMeta, LectureNote } from '../types/study';
 import { ResponsiveTable } from './ResponsiveTable';
 
 interface LectureReaderProps {
+  eras: EraMeta[];
   lectures: LectureNote[];
   activeLectureId: string;
   completedIds: string[];
@@ -30,6 +31,7 @@ function formatSec(sec: number): string {
 }
 
 export function LectureReader({
+  eras,
   lectures,
   activeLectureId,
   completedIds,
@@ -44,9 +46,21 @@ export function LectureReader({
 
   if (!lecture) return null;
 
+  const readyEras = eras.filter((e) => e.ready);
+  const currentEra = eras.find((e) => e.id === lecture.eraId) || readyEras[0];
+  const eraLectures = lectures.filter((l) => l.eraId === lecture.eraId);
+
   const isCompleted = completedIds.includes(lecture.id);
   const linkedCount = questionCountsByLecture[lecture.id] || 0;
   const boardTimeLabel = formatSec(lecture.boardTimestampSec);
+
+  const handleSelectEra = (eraId: EraId) => {
+    const firstInEra = lectures.find((l) => l.eraId === eraId);
+    if (firstInEra) {
+      setVideoStart(null);
+      onSelectLecture(firstInEra.id);
+    }
+  };
 
   const handleSelectLec = (id: string) => {
     setVideoStart(null);
@@ -62,9 +76,30 @@ export function LectureReader({
 
   return (
     <div>
-      {/* Lecture selector chips */}
-      <div className="chip-scroller" role="group" aria-label="1파트 강의 선택">
-        {lectures.map((lec) => {
+      {/* Era switcher chips */}
+      {readyEras.length > 1 && (
+        <div className="chip-scroller" role="group" aria-label="시대 파트 선택">
+          {readyEras.map((era) => {
+            const eraLecs = lectures.filter((l) => l.eraId === era.id);
+            const doneCnt = eraLecs.filter((l) => completedIds.includes(l.id)).length;
+            return (
+              <button
+                key={era.id}
+                type="button"
+                className="chip"
+                aria-pressed={era.id === lecture.eraId}
+                onClick={() => handleSelectEra(era.id)}
+              >
+                {era.shortName} ({doneCnt}/{eraLecs.length}강)
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Lecture selector chips within active era */}
+      <div className="chip-scroller" role="group" aria-label="강의 선택">
+        {eraLectures.map((lec) => {
           const done = completedIds.includes(lec.id);
           return (
             <button
@@ -84,7 +119,7 @@ export function LectureReader({
       {/* Header card */}
       <article className="card">
         <div className="section-label">
-          1파트 석기·철기(선사·여러 나라) · {lecture.chapterLabel} ({lecture.durationText})
+          {currentEra?.name || '한국사 심화'} · {lecture.chapterLabel} ({lecture.durationText})
         </div>
         <h1 style={{ fontSize: '1.25rem', marginBlockEnd: '0.45rem' }}>
           {lecture.title}

@@ -9,17 +9,25 @@ import {
   CheckCircle2,
   XCircle,
 } from 'lucide-react';
-import type { ExamQuestion, LectureNote, QuestionAttempt } from '../types/study';
+import type {
+  EraId,
+  EraMeta,
+  ExamQuestion,
+  LectureNote,
+  QuestionAttempt,
+} from '../types/study';
 import { LightDismissDialog } from './LightDismissDialog';
 
 export interface QuizSessionConfig {
   modeLabel: string;
+  filterEraId?: EraId;
   filterLectureId?: string;
   customQuestionIds?: string[];
   onlyUnsolved?: boolean;
 }
 
 interface QuizSolverProps {
+  eras: EraMeta[];
   questions: ExamQuestion[];
   lectures: LectureNote[];
   attempts: Record<string, QuestionAttempt>;
@@ -33,6 +41,7 @@ interface QuizSolverProps {
 const CHOICE_CIRCLES = ['①', '②', '③', '④', '⑤'];
 
 export function QuizSolver({
+  eras,
   questions,
   lectures,
   attempts,
@@ -42,12 +51,17 @@ export function QuizSolver({
   onToggleBookmark,
   onOpenLecture,
 }: QuizSolverProps) {
+  const readyEras = useMemo(() => eras.filter((e) => e.ready), [eras]);
+
   const filteredQuestions = useMemo(() => {
     if (sessionConfig.customQuestionIds?.length) {
       const idSet = new Set(sessionConfig.customQuestionIds);
       return questions.filter((q) => idSet.has(q.id));
     }
     let list = questions;
+    if (sessionConfig.filterEraId) {
+      list = list.filter((q) => q.eraId === sessionConfig.filterEraId);
+    }
     if (sessionConfig.filterLectureId) {
       list = list.filter((q) => q.linkedLectureId === sessionConfig.filterLectureId);
     }
@@ -57,8 +71,18 @@ export function QuizSolver({
     return list;
   }, [questions, sessionConfig, attempts]);
 
+  const visibleLectures = useMemo(() => {
+    if (sessionConfig.filterEraId) {
+      return lectures.filter((l) => l.eraId === sessionConfig.filterEraId);
+    }
+    if (sessionConfig.filterLectureId) {
+      const target = lectures.find((l) => l.id === sessionConfig.filterLectureId);
+      if (target) return lectures.filter((l) => l.eraId === target.eraId);
+    }
+    return lectures;
+  }, [lectures, sessionConfig.filterEraId, sessionConfig.filterLectureId]);
+
   const [currentIndex, setCurrentIndex] = useState(0);
-  // Per-session picks so re-visiting questions lets user solve cleanly without spoiling
   const [sessionPicks, setSessionPicks] = useState<Record<string, number>>({});
   const [zoomOpen, setZoomOpen] = useState(false);
 
@@ -67,6 +91,7 @@ export function QuizSolver({
     setSessionPicks({});
   }, [
     sessionConfig.modeLabel,
+    sessionConfig.filterEraId,
     sessionConfig.filterLectureId,
     sessionConfig.onlyUnsolved,
     sessionConfig.customQuestionIds?.join(','),
@@ -88,12 +113,12 @@ export function QuizSolver({
             해당 조건의 문제를 모두 풀었습니다!
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBlockEnd: '1rem' }}>
-            전체 33문항 보기로 전환해서 다시 복습해 볼까요?
+            전체 기출 보기로 전환해서 다시 복습해 볼까요?
           </p>
           <button
             type="button"
             className="btn btn--primary"
-            onClick={() => onChangeFilter({ modeLabel: '1파트 전체 기출 (33문항)' })}
+            onClick={() => onChangeFilter({ modeLabel: `전체 기출 (${questions.length}문항)` })}
           >
             전체 기출 보기로 돌아가기
           </button>
@@ -132,27 +157,56 @@ export function QuizSolver({
 
   return (
     <div>
-      {/* Lecture / Mode Filter Chips */}
-      <div className="chip-scroller" role="group" aria-label="기출문제 필터">
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={!sessionConfig.filterLectureId && !sessionConfig.customQuestionIds && !sessionConfig.onlyUnsolved}
-          onClick={() => onChangeFilter({ modeLabel: '1파트 전체 기출' })}
-        >
-          전체 ({questions.length})
-        </button>
+      {/* Era Filter Chips */}
+      {readyEras.length > 1 && (
+        <div className="chip-scroller" role="group" aria-label="기출 시대 파트 선택">
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={!sessionConfig.filterEraId && !sessionConfig.filterLectureId && !sessionConfig.customQuestionIds}
+            onClick={() => onChangeFilter({ modeLabel: '전체 기출' })}
+          >
+            전체 파트 ({questions.length})
+          </button>
+          {readyEras.map((era) => {
+            const cnt = questions.filter((q) => q.eraId === era.id).length;
+            return (
+              <button
+                key={era.id}
+                type="button"
+                className="chip"
+                aria-pressed={sessionConfig.filterEraId === era.id}
+                onClick={() =>
+                  onChangeFilter({
+                    modeLabel: `${era.shortName} 기출`,
+                    filterEraId: era.id,
+                  })
+                }
+              >
+                {era.shortName} ({cnt})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Lecture / Unsolved Sub-Filter Chips */}
+      <div className="chip-scroller" role="group" aria-label="세부 강의 및 풀이 상태 필터">
         <button
           type="button"
           className="chip"
           aria-pressed={Boolean(sessionConfig.onlyUnsolved)}
           onClick={() =>
-            onChangeFilter({ modeLabel: '안 푼 기출만', onlyUnsolved: true })
+            onChangeFilter({
+              modeLabel: sessionConfig.filterEraId ? '선택 파트 안 푼 기출' : '전체 안 푼 기출',
+              filterEraId: sessionConfig.filterEraId,
+              onlyUnsolved: !sessionConfig.onlyUnsolved,
+            })
           }
         >
           안 푼 문제만
         </button>
-        {lectures.map((lec) => (
+        {visibleLectures.map((lec) => (
           <button
             key={lec.id}
             type="button"
@@ -161,6 +215,7 @@ export function QuizSolver({
             onClick={() =>
               onChangeFilter({
                 modeLabel: `${lec.chapterLabel} ${lec.title}`,
+                filterEraId: lec.eraId,
                 filterLectureId: lec.id,
               })
             }
@@ -277,7 +332,7 @@ export function QuizSolver({
                 aria-pressed={pickedChoice === num}
               >
                 <span className="choice-num" aria-hidden="true">
-                  { num }
+                  {num}
                 </span>
                 <span>{choiceText}</span>
               </button>

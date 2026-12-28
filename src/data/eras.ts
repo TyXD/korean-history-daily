@@ -1,6 +1,8 @@
 import type { EraMeta, LectureNote, ExamQuestion, CurriculumVideo } from '../types/study';
 import era1LecturesRaw from './lectures/era-1-prehistoric.json';
+import era2LecturesRaw from './lectures/era-2-ancient.json';
 import era1QuestionsRaw from './questions/era-1-prehistoric.json';
+import era2QuestionsRaw from './questions/era-2-ancient.json';
 import curriculumRaw from './playlist-curriculum.json';
 
 export const ERAS: EraMeta[] = [
@@ -24,7 +26,7 @@ export const ERAS: EraMeta[] = [
     chapterRange: '4강 ~ 9강',
     lectureCount: 18,
     examWeightLabel: '회차당 7~8문항 출제',
-    ready: false,
+    ready: true,
   },
   {
     id: 'era-3-goryeo',
@@ -94,8 +96,14 @@ export const ERAS: EraMeta[] = [
   },
 ];
 
-export const ALL_LECTURES: LectureNote[] = era1LecturesRaw as LectureNote[];
-export const ALL_QUESTIONS: ExamQuestion[] = era1QuestionsRaw as ExamQuestion[];
+export const ALL_LECTURES: LectureNote[] = [
+  ...(era1LecturesRaw as LectureNote[]),
+  ...(era2LecturesRaw as LectureNote[]),
+];
+export const ALL_QUESTIONS: ExamQuestion[] = [
+  ...(era1QuestionsRaw as ExamQuestion[]),
+  ...(era2QuestionsRaw as ExamQuestion[]),
+];
 export const PLAYLIST_CURRICULUM: CurriculumVideo[] = (
   curriculumRaw as CurriculumVideo[]
 ).filter((v) => v.isLecture);

@@ -69,7 +69,7 @@ export function App() {
   const [quizSession, setQuizSession] = useState<QuizSessionConfig>({
     modeLabel: '전체 기출',
   });
-  const [roadmapEra, setRoadmapEra] = useState<EraId>('era-4-joseon-early');
+  const [roadmapEra, setRoadmapEra] = useState<EraId>('era-5-joseon-late');
 
   const readyEras = useMemo(() => ERAS.filter((e) => e.ready), []);
 

@@ -4,10 +4,13 @@ import {
   ZoomIn,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   BookOpen,
   RotateCcw,
   CheckCircle2,
   XCircle,
+  ListTree,
+  LayoutGrid,
 } from 'lucide-react';
 import type {
   EraId,
@@ -16,7 +19,9 @@ import type {
   LectureNote,
   QuestionAttempt,
 } from '../types/study';
+import type { EraTocGroup } from '../lib/curriculumToc';
 import { LightDismissDialog } from './LightDismissDialog';
+import { CurriculumTocTree } from './CurriculumTocTree';
 
 export interface QuizSessionConfig {
   modeLabel: string;
@@ -30,6 +35,9 @@ interface QuizSolverProps {
   eras: EraMeta[];
   questions: ExamQuestion[];
   lectures: LectureNote[];
+  tocGroups: EraTocGroup[];
+  completedLectureIds: string[];
+  questionCountsByLecture: Record<string, number>;
   attempts: Record<string, QuestionAttempt>;
   sessionConfig: QuizSessionConfig;
   onChangeFilter: (cfg: QuizSessionConfig) => void;
@@ -90,6 +98,9 @@ export function QuizSolver({
   eras,
   questions,
   lectures,
+  tocGroups,
+  completedLectureIds,
+  questionCountsByLecture,
   attempts,
   sessionConfig,
   onChangeFilter,
@@ -117,24 +128,16 @@ export function QuizSolver({
     return list;
   }, [questions, sessionConfig, attempts]);
 
-  const visibleLectures = useMemo(() => {
-    if (sessionConfig.filterEraId) {
-      return lectures.filter((l) => l.eraId === sessionConfig.filterEraId);
-    }
-    if (sessionConfig.filterLectureId) {
-      const target = lectures.find((l) => l.id === sessionConfig.filterLectureId);
-      if (target) return lectures.filter((l) => l.eraId === target.eraId);
-    }
-    return lectures;
-  }, [lectures, sessionConfig.filterEraId, sessionConfig.filterLectureId]);
-
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sessionPicks, setSessionPicks] = useState<Record<string, number>>({});
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [filterTocOpen, setFilterTocOpen] = useState(false);
+  const [jumpGridOpen, setJumpGridOpen] = useState(false);
 
   useEffect(() => {
     setCurrentIndex(0);
     setSessionPicks({});
+    setJumpGridOpen(false);
   }, [
     sessionConfig.modeLabel,
     sessionConfig.filterEraId,
@@ -151,6 +154,103 @@ export function QuizSolver({
     return `${base.endsWith('/') ? base : `${base}/`}${relPath.replace(/^\//, '')}`;
   };
 
+  const sessionCorrectCount = filteredQuestions.filter(
+    (q) => sessionPicks[q.id] === q.answer
+  ).length;
+  const sessionAnsweredCount = filteredQuestions.filter(
+    (q) => sessionPicks[q.id] != null
+  ).length;
+
+  const filterDialogElement = (
+    <LightDismissDialog
+      open={filterTocOpen}
+      title="기출 풀이 범위 · 강의별 목차 선택"
+      wide
+      onClose={() => setFilterTocOpen(false)}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div>
+          <div className="section-label">빠른 시대 범위 선택</div>
+          <div className="pill-wrap-group" role="group" aria-label="시대 파트별 전체 기출 선택">
+            <button
+              type="button"
+              className="pill-btn"
+              aria-pressed={
+                !sessionConfig.filterEraId &&
+                !sessionConfig.filterLectureId &&
+                !sessionConfig.customQuestionIds
+              }
+              onClick={() => {
+                onChangeFilter({
+                  modeLabel: '전체 기출',
+                  onlyUnsolved: sessionConfig.onlyUnsolved,
+                });
+                setFilterTocOpen(false);
+              }}
+            >
+              전체 파트 ({questions.length})
+            </button>
+            {readyEras.map((era) => {
+              const cnt = questions.filter((q) => q.eraId === era.id).length;
+              return (
+                <button
+                  key={era.id}
+                  type="button"
+                  className="pill-btn"
+                  aria-pressed={
+                    sessionConfig.filterEraId === era.id && !sessionConfig.filterLectureId
+                  }
+                  onClick={() => {
+                    onChangeFilter({
+                      modeLabel: `${era.shortName} 기출`,
+                      filterEraId: era.id,
+                      onlyUnsolved: sessionConfig.onlyUnsolved,
+                    });
+                    setFilterTocOpen(false);
+                  }}
+                >
+                  {era.shortName} ({cnt})
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <div className="section-label">단원 · 세부 강의별 연결 기출 선택</div>
+          <CurriculumTocTree
+            groups={tocGroups}
+            onlyReadyEras
+            activeQuizEraId={sessionConfig.filterEraId}
+            activeQuizLectureId={sessionConfig.filterLectureId}
+            completedIds={completedLectureIds}
+            questionCountsByLecture={questionCountsByLecture}
+            mode="quiz-filter"
+            onSelectLecture={(lecId) => {
+              setFilterTocOpen(false);
+              onOpenLecture(lecId);
+            }}
+            onSelectEraQuiz={(eraId, eraShortName) => {
+              onChangeFilter({
+                modeLabel: `${eraShortName} 전체 기출`,
+                filterEraId: eraId,
+              });
+              setFilterTocOpen(false);
+            }}
+            onSelectLectureQuiz={(lecId, eraId, label) => {
+              onChangeFilter({
+                modeLabel: label,
+                filterEraId: eraId,
+                filterLectureId: lecId,
+              });
+              setFilterTocOpen(false);
+            }}
+          />
+        </div>
+      </div>
+    </LightDismissDialog>
+  );
+
   if (!currentQ) {
     return (
       <div>
@@ -159,16 +259,27 @@ export function QuizSolver({
             해당 조건의 문제를 모두 풀었습니다!
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBlockEnd: '1rem' }}>
-            전체 기출 보기로 전환해서 다시 복습해 볼까요?
+            다른 단원 목차를 고르거나 전체 기출 보기로 전환해 보세요.
           </p>
-          <button
-            type="button"
-            className="btn btn--primary"
-            onClick={() => onChangeFilter({ modeLabel: `전체 기출 (${questions.length}문항)` })}
-          >
-            전체 기출 보기로 돌아가기
-          </button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem' }}>
+            <button
+              type="button"
+              className="btn btn--outline"
+              onClick={() => setFilterTocOpen(true)}
+            >
+              <ListTree size={16} aria-hidden="true" />
+              <span>다른 범위·목차 선택</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => onChangeFilter({ modeLabel: '전체 기출' })}
+            >
+              전체 기출 보기로 돌아가기
+            </button>
+          </div>
         </div>
+        {filterDialogElement}
       </div>
     );
   }
@@ -194,101 +305,124 @@ export function QuizSolver({
     });
   };
 
-  const sessionCorrectCount = filteredQuestions.filter(
-    (q) => sessionPicks[q.id] === q.answer
-  ).length;
-  const sessionAnsweredCount = filteredQuestions.filter(
-    (q) => sessionPicks[q.id] != null
-  ).length;
-
   return (
     <div>
-      {/* Era Filter Chips */}
-      {readyEras.length > 1 && (
-        <div className="chip-scroller" role="group" aria-label="기출 시대 파트 선택">
-          <button
-            type="button"
-            className="chip"
-            aria-pressed={!sessionConfig.filterEraId && !sessionConfig.filterLectureId && !sessionConfig.customQuestionIds}
-            onClick={() => onChangeFilter({ modeLabel: '전체 기출' })}
-          >
-            전체 파트 ({questions.length})
-          </button>
-          {readyEras.map((era) => {
-            const cnt = questions.filter((q) => q.eraId === era.id).length;
-            return (
-              <button
-                key={era.id}
-                type="button"
-                className="chip"
-                aria-pressed={sessionConfig.filterEraId === era.id}
-                onClick={() =>
-                  onChangeFilter({
-                    modeLabel: `${era.shortName} 기출`,
-                    filterEraId: era.id,
-                  })
-                }
-              >
-                {era.shortName} ({cnt})
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Lecture / Unsolved Sub-Filter Chips */}
-      <div className="chip-scroller" role="group" aria-label="세부 강의 및 풀이 상태 필터">
+      {/* Top Quiz Scope & Collapsible Question Number Jump Bar (No narrow horizontal chip scroll) */}
+      <div className="navigator-bar card">
         <button
           type="button"
-          className="chip"
-          aria-pressed={Boolean(sessionConfig.onlyUnsolved)}
-          onClick={() =>
-            onChangeFilter({
-              modeLabel: sessionConfig.filterEraId ? '선택 파트 안 푼 기출' : '전체 안 푼 기출',
-              filterEraId: sessionConfig.filterEraId,
-              onlyUnsolved: !sessionConfig.onlyUnsolved,
-            })
-          }
+          className="navigator-bar__trigger"
+          aria-expanded={filterTocOpen}
+          onClick={() => setFilterTocOpen(true)}
         >
-          안 푼 문제만
+          <ListTree size={18} className="navigator-bar__icon" aria-hidden="true" />
+          <div className="navigator-bar__label-wrap">
+            <span className="navigator-bar__eyebrow">
+              기출 풀이 범위 · 이번 세트 정답 {sessionCorrectCount}/{sessionAnsweredCount}
+            </span>
+            <strong className="navigator-bar__current">
+              {sessionConfig.modeLabel} ({filteredQuestions.length}문항)
+            </strong>
+          </div>
+          <span className="navigator-bar__cta">
+            <span>범위 목차</span>
+            <ChevronDown size={15} aria-hidden="true" />
+          </span>
         </button>
-        {visibleLectures.map((lec) => (
+
+        <div className="navigator-bar__prevnext">
           <button
-            key={lec.id}
             type="button"
-            className="chip"
-            aria-pressed={sessionConfig.filterLectureId === lec.id}
+            className="pill-btn pill-btn--xs"
+            aria-pressed={Boolean(sessionConfig.onlyUnsolved)}
             onClick={() =>
               onChangeFilter({
-                modeLabel: `${lec.chapterLabel} ${lec.title}`,
-                filterEraId: lec.eraId,
-                filterLectureId: lec.id,
+                ...sessionConfig,
+                customQuestionIds: undefined,
+                modeLabel: sessionConfig.filterLectureId
+                  ? sessionConfig.modeLabel
+                  : sessionConfig.filterEraId
+                    ? `${
+                        readyEras.find((e) => e.id === sessionConfig.filterEraId)?.shortName ||
+                        '선택 파트'
+                      } 기출`
+                    : '전체 기출',
+                onlyUnsolved: !sessionConfig.onlyUnsolved,
               })
             }
           >
-            {lec.chapterLabel} · {lec.title.split(' ')[0]}
+            안 푼 문제만
           </button>
-        ))}
-      </div>
 
-      {/* Progress Strip */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          fontSize: '0.8rem',
-          color: 'var(--text-muted)',
-          marginBlockEnd: '0.45rem',
-          paddingInline: '0.15rem',
-        }}
-      >
-        <span>
-          <strong>{sessionConfig.modeLabel}</strong> · {safeIndex + 1} / {filteredQuestions.length}
-        </span>
-        <span>
-          이번 세트 정답 {sessionCorrectCount} / {sessionAnsweredCount}
-        </span>
+          <button
+            type="button"
+            className="btn btn--ghost btn--xs"
+            aria-expanded={jumpGridOpen}
+            onClick={() => setJumpGridOpen((v) => !v)}
+          >
+            <LayoutGrid size={14} aria-hidden="true" />
+            <span>
+              문항 번호 목차 ({safeIndex + 1} / {filteredQuestions.length})
+            </span>
+            <ChevronDown
+              size={14}
+              style={{
+                transform: jumpGridOpen ? 'rotate(180deg)' : 'none',
+                transition: 'transform 0.18s ease',
+              }}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
+        {jumpGridOpen && (
+          <div className="q-jump-panel" role="region" aria-label="문항 번호 바로 이동 목차">
+            <div className="q-jump-panel__legend">
+              <span>번호를 누르면 해당 문항으로 바로 이동합니다</span>
+              <span>✓ 정답 · ✕ 오답 · ★ 북마크</span>
+            </div>
+            <div className="q-jump-grid">
+              {filteredQuestions.map((q, idx) => {
+                const sessionPick = sessionPicks[q.id];
+                const prevAtt = attempts[q.id];
+                const isCurr = idx === safeIndex;
+                let statusCls = '';
+                if (sessionPick != null) {
+                  statusCls =
+                    sessionPick === q.answer
+                      ? 'q-jump-btn--ok'
+                      : 'q-jump-btn--err';
+                } else if (prevAtt && prevAtt.attempts > 0) {
+                  statusCls = prevAtt.isCorrect
+                    ? 'q-jump-btn--ok'
+                    : 'q-jump-btn--err';
+                }
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    className={`q-jump-btn ${statusCls} ${
+                      isCurr ? 'q-jump-btn--current' : ''
+                    }`}
+                    aria-current={isCurr ? 'true' : undefined}
+                    title={`제${q.examRound}회 ${q.questionNumber}번 · ${q.subTopic}`}
+                    onClick={() => {
+                      setCurrentIndex(idx);
+                      setJumpGridOpen(false);
+                    }}
+                  >
+                    <span>{idx + 1}</span>
+                    {prevAtt?.bookmarked && (
+                      <span className="q-jump-star" aria-hidden="true">
+                        ★
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Galaxy A51 Single-Question Hybrid Card */}
@@ -302,7 +436,7 @@ export function QuizSolver({
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            {savedAttempt && !isGraded && (
+            {savedAttempt && !isGraded && savedAttempt.attempts > 0 && (
               <span
                 className="tag"
                 style={{
@@ -460,7 +594,7 @@ export function QuizSolver({
           </section>
         )}
 
-        {/* Prev / Counter / Next Bottom Controls */}
+        {/* Prev / Jump Counter / Next Bottom Controls */}
         <div className="quiz-nav-row">
           <button
             type="button"
@@ -472,9 +606,19 @@ export function QuizSolver({
             <span>이전</span>
           </button>
 
-          <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-muted)' }}>
-            {safeIndex + 1} / {filteredQuestions.length}
-          </span>
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            aria-expanded={jumpGridOpen}
+            onClick={() => {
+              setJumpGridOpen((v) => !v);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
+            <span>
+              {safeIndex + 1} / {filteredQuestions.length} 목차
+            </span>
+          </button>
 
           <button
             type="button"
@@ -504,6 +648,8 @@ export function QuizSolver({
           />
         </div>
       </LightDismissDialog>
+
+      {filterDialogElement}
     </div>
   );
 }

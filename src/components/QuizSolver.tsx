@@ -110,10 +110,18 @@ export function QuizSolver({
 }: QuizSolverProps) {
   const readyEras = useMemo(() => eras.filter((e) => e.ready), [eras]);
 
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [sessionPicks, setSessionPicks] = useState<Record<string, number>>({});
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const [filterTocOpen, setFilterTocOpen] = useState(false);
+  const [jumpGridOpen, setJumpGridOpen] = useState(false);
+
   const filteredQuestions = useMemo(() => {
     if (sessionConfig.customQuestionIds?.length) {
-      const idSet = new Set(sessionConfig.customQuestionIds);
-      return questions.filter((q) => idSet.has(q.id));
+      const byId = new Map(questions.map((q) => [q.id, q]));
+      return sessionConfig.customQuestionIds
+        .map((id) => byId.get(id))
+        .filter((q): q is ExamQuestion => Boolean(q));
     }
     let list = questions;
     if (sessionConfig.filterEraId) {
@@ -123,16 +131,11 @@ export function QuizSolver({
       list = list.filter((q) => q.linkedLectureId === sessionConfig.filterLectureId);
     }
     if (sessionConfig.onlyUnsolved) {
-      list = list.filter((q) => !attempts[q.id]);
+      // Keep questions graded during this active session on screen so explanations don't vanish on click!
+      list = list.filter((q) => !attempts[q.id] || sessionPicks[q.id] != null);
     }
     return list;
-  }, [questions, sessionConfig, attempts]);
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [sessionPicks, setSessionPicks] = useState<Record<string, number>>({});
-  const [zoomOpen, setZoomOpen] = useState(false);
-  const [filterTocOpen, setFilterTocOpen] = useState(false);
-  const [jumpGridOpen, setJumpGridOpen] = useState(false);
+  }, [questions, sessionConfig, attempts, sessionPicks]);
 
   useEffect(() => {
     setCurrentIndex(0);
@@ -600,7 +603,10 @@ export function QuizSolver({
             type="button"
             className="btn btn--outline"
             disabled={safeIndex === 0}
-            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+            onClick={() => {
+              setCurrentIndex((i) => Math.max(0, i - 1));
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           >
             <ChevronLeft size={18} aria-hidden="true" />
             <span>이전</span>
@@ -624,9 +630,10 @@ export function QuizSolver({
             type="button"
             className="btn btn--primary"
             disabled={safeIndex >= filteredQuestions.length - 1}
-            onClick={() =>
-              setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
-            }
+            onClick={() => {
+              setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1));
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           >
             <span>다음</span>
             <ChevronRight size={18} aria-hidden="true" />

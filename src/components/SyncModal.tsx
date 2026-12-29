@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Cloud, Copy, Check, Download, Upload, RefreshCw } from 'lucide-react';
 import { LightDismissDialog } from './LightDismissDialog';
 import type { UserStudyState } from '../types/study';
@@ -36,9 +36,18 @@ export function SyncModal({
   const [syncCode, setSyncCode] = useState(studyState.syncCode);
   const [url, setUrl] = useState(supaConfig.url);
   const [anonKey, setAnonKey] = useState(supaConfig.anonKey);
+  const [supaOpen, setSupaOpen] = useState(() => !supaConfig.url);
   const [showSql, setShowSql] = useState(false);
   const [copiedSql, setCopiedSql] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setSyncCode(studyState.syncCode);
+      setUrl(supaConfig.url);
+      setAnonKey(supaConfig.anonKey);
+    }
+  }, [open, studyState.syncCode, supaConfig.url, supaConfig.anonKey]);
 
   const handleSync = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,8 +117,15 @@ export function SyncModal({
           />
         </label>
 
-        <details className="supa-details" open={!supaConfig.url}>
-          <summary>Supabase 클라우드 DB 연결 설정 (선택)</summary>
+        <details className="supa-details" open={supaOpen}>
+          <summary
+            onClick={(e) => {
+              e.preventDefault();
+              setSupaOpen((v) => !v);
+            }}
+          >
+            Supabase 클라우드 DB 연결 설정 (선택)
+          </summary>
           <div className="supa-details__body">
             <label className="field-label">
               <span>Project URL</span>

@@ -17,6 +17,8 @@ export function LightDismissDialog({
   children,
 }: LightDismissDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const titleId = useId();
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function LightDismissDialog({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    const handleClose = () => onClose();
+    const handleClose = () => onCloseRef.current();
     dialog.addEventListener('close', handleClose);
 
     // Fallback for browsers without native <dialog closedby="any"> support
@@ -64,7 +66,7 @@ export function LightDismissDialog({
         dialog.removeEventListener('click', handleBackdropClick);
       }
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <dialog

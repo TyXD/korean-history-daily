@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Circle,
@@ -109,16 +109,22 @@ export function LectureReader({
   }, [lecture]);
 
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+  const [trackedLectureId, setTrackedLectureId] = useState<string>(lecture?.id || '');
 
-  // Default every section to open when switching lectures (with video section ready to expand)
-  useEffect(() => {
-    const initial: Record<string, boolean> = {};
-    for (const k of sectionKeys) {
-      initial[k] = true;
-    }
-    setOpenSections(initial);
+  // Synchronously reset section fold state & video player when switching lectures (no 1-frame flash or async toggle race)
+  if (lecture && trackedLectureId !== lecture.id) {
+    setTrackedLectureId(lecture.id);
+    setOpenSections({});
     setVideoStart(null);
-  }, [lecture?.id, sectionKeys]);
+  }
+
+  const toggleSection = (e: React.MouseEvent, secKey: string) => {
+    e.preventDefault();
+    setOpenSections((prev) => ({
+      ...prev,
+      [secKey]: !(prev[secKey] ?? true),
+    }));
+  };
 
   if (!lecture) return null;
 
@@ -385,12 +391,11 @@ export function LectureReader({
                 id={`lec-sec-story-${idx}`}
                 className="card topic-card collapsible-card"
                 open={isOpen}
-                onToggle={(e) => {
-                  const next = (e.currentTarget as HTMLDetailsElement).open;
-                  setOpenSections((prev) => ({ ...prev, [secKey]: next }));
-                }}
               >
-                <summary className="collapsible-card__summary">
+                <summary
+                  className="collapsible-card__summary"
+                  onClick={(e) => toggleSection(e, secKey)}
+                >
                   <strong className="collapsible-card__heading">{sec.heading}</strong>
                   <span className="collapsible-card__badge">
                     핵심 {sec.points.length}개
@@ -424,12 +429,11 @@ export function LectureReader({
             id="lec-sec-board-table"
             className="card collapsible-card"
             open={openSections['board-table'] !== false}
-            onToggle={(e) => {
-              const next = (e.currentTarget as HTMLDetailsElement).open;
-              setOpenSections((prev) => ({ ...prev, 'board-table': next }));
-            }}
           >
-            <summary className="collapsible-card__summary">
+            <summary
+              className="collapsible-card__summary"
+              onClick={(e) => toggleSection(e, 'board-table')}
+            >
               <strong className="collapsible-card__heading">
                 판서 총정리 비교표 · {lecture.summaryTable.caption}
               </strong>
@@ -448,12 +452,11 @@ export function LectureReader({
             id="lec-sec-exam-traps"
             className="card collapsible-card collapsible-card--traps"
             open={openSections['exam-traps'] !== false}
-            onToggle={(e) => {
-              const next = (e.currentTarget as HTMLDetailsElement).open;
-              setOpenSections((prev) => ({ ...prev, 'exam-traps': next }));
-            }}
           >
-            <summary className="collapsible-card__summary">
+            <summary
+              className="collapsible-card__summary"
+              onClick={(e) => toggleSection(e, 'exam-traps')}
+            >
               <strong className="collapsible-card__heading collapsible-card__heading--gold">
                 <AlertTriangle size={16} aria-hidden="true" />
                 <span>한능검 심화 단골 오답 함정</span>
@@ -483,12 +486,11 @@ export function LectureReader({
           id="lec-sec-video-board"
           className="card collapsible-card"
           open={openSections['video-board'] !== false}
-          onToggle={(e) => {
-            const next = (e.currentTarget as HTMLDetailsElement).open;
-            setOpenSections((prev) => ({ ...prev, 'video-board': next }));
-          }}
         >
-          <summary className="collapsible-card__summary">
+          <summary
+            className="collapsible-card__summary"
+            onClick={(e) => toggleSection(e, 'video-board')}
+          >
             <strong className="collapsible-card__heading">
               최태성 원본 영상 & 완성 칠판 판서 ({boardTimeLabel})
             </strong>

@@ -990,7 +990,10 @@ export function App() {
             type="button"
             className="nav-tab-btn"
             aria-current={activeTab === 'daily' ? 'page' : undefined}
-            onClick={() => setActiveTab('daily')}
+            onClick={() => {
+              setActiveTab('daily');
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }}
           >
             <Flame size={20} aria-hidden="true" />
             <span>오늘의 공부</span>
@@ -1000,7 +1003,10 @@ export function App() {
             type="button"
             className="nav-tab-btn"
             aria-current={activeTab === 'lectures' ? 'page' : undefined}
-            onClick={() => setActiveTab('lectures')}
+            onClick={() => {
+              setActiveTab('lectures');
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }}
           >
             <BookOpen size={20} aria-hidden="true" />
             <span>최태성 노트</span>
@@ -1010,7 +1016,10 @@ export function App() {
             type="button"
             className="nav-tab-btn"
             aria-current={activeTab === 'quiz' ? 'page' : undefined}
-            onClick={() => setActiveTab('quiz')}
+            onClick={() => {
+              setActiveTab('quiz');
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }}
           >
             <CheckSquare size={20} aria-hidden="true" />
             <span>실전 기출</span>
@@ -1020,7 +1029,10 @@ export function App() {
             type="button"
             className="nav-tab-btn"
             aria-current={activeTab === 'review' ? 'page' : undefined}
-            onClick={() => setActiveTab('review')}
+            onClick={() => {
+              setActiveTab('review');
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }}
           >
             <Layers size={20} aria-hidden="true" />
             <span>

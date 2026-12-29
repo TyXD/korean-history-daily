@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Search,
   CheckCircle2,
@@ -123,40 +123,90 @@ export function CurriculumTocTree({
     return { eraId: null as EraId | null, chapterNo: null as number | null };
   }, [groups, activeLectureId, activeQuizLectureId, activeQuizEraId, mode]);
 
-  const [openEras, setOpenEras] = useState<Record<string, boolean>>(() => {
-    if (defaultAllErasCollapsed) return {};
-    if (activeContext.eraId) return { [activeContext.eraId]: true };
-    const firstReady = groups.find((g) => g.era.ready);
-    return firstReady ? { [firstReady.era.id]: true } : {};
-  });
+  const computeDefaultOpenState = () => {
+    if (defaultAllErasCollapsed) {
+      return {
+        eras: {} as Record<string, boolean>,
+        chapters: {} as Record<number, boolean>,
+      };
+    }
+    const eras: Record<string, boolean> = {};
+    const chapters: Record<number, boolean> = {};
+    if (activeContext.eraId) {
+      eras[activeContext.eraId] = true;
+    } else {
+      const firstReady = groups.find((g) => g.era.ready);
+      if (firstReady) eras[firstReady.era.id] = true;
+    }
+    if (activeContext.chapterNo != null) {
+      chapters[activeContext.chapterNo] = true;
+    } else if (!activeContext.eraId) {
+      const firstReady = groups.find((g) => g.era.ready);
+      const firstCh = firstReady?.chapters[0]?.chapterNo;
+      if (firstCh != null) chapters[firstCh] = true;
+    }
+    return { eras, chapters };
+  };
 
-  const [openChapters, setOpenChapters] = useState<Record<number, boolean>>(() => {
-    if (defaultAllErasCollapsed) return {};
-    if (activeContext.chapterNo != null) return { [activeContext.chapterNo]: true };
-    const firstReady = groups.find((g) => g.era.ready);
-    const firstCh = firstReady?.chapters[0]?.chapterNo;
-    return firstCh != null ? { [firstCh]: true } : {};
-  });
+  const [openEras, setOpenEras] = useState<Record<string, boolean>>(
+    () => computeDefaultOpenState().eras
+  );
+  const [openChapters, setOpenChapters] = useState<Record<number, boolean>>(
+    () => computeDefaultOpenState().chapters
+  );
 
-  // Sync open state when active lecture changes in navigation mode
+  // Sync open state ONLY when active lecture/filter target actually changes in navigation mode
   useEffect(() => {
     if (defaultAllErasCollapsed) return;
     if (activeContext.eraId) {
-      setOpenEras((prev) => ({ ...prev, [activeContext.eraId!]: true }));
+      setOpenEras((prev) =>
+        prev[activeContext.eraId!] ? prev : { ...prev, [activeContext.eraId!]: true }
+      );
     }
     if (activeContext.chapterNo != null) {
-      setOpenChapters((prev) => ({ ...prev, [activeContext.chapterNo!]: true }));
+      setOpenChapters((prev) =>
+        prev[activeContext.chapterNo!]
+          ? prev
+          : { ...prev, [activeContext.chapterNo!]: true }
+      );
     }
   }, [activeContext.eraId, activeContext.chapterNo, defaultAllErasCollapsed]);
 
-  const isFiltering = query.trim().length > 0 || statusFilter !== 'all';
+  const wasFilteringRef = useRef(false);
+
+  // Auto-expand matching groups when search query or completion filter changes,
+  // while still letting the user fold/unfold any item afterwards!
+  useEffect(() => {
+    const isFiltering = query.trim().length > 0 || statusFilter !== 'all';
+    if (!isFiltering) {
+      if (wasFilteringRef.current) {
+        wasFilteringRef.current = false;
+        const defaults = computeDefaultOpenState();
+        setOpenEras(defaults.eras);
+        setOpenChapters(defaults.chapters);
+      }
+      return;
+    }
+    wasFilteringRef.current = true;
+    const nextEras: Record<string, boolean> = {};
+    const nextChapters: Record<number, boolean> = {};
+    for (const g of visibleGroups) {
+      nextEras[g.era.id] = true;
+      for (const ch of g.chapters) {
+        nextChapters[ch.chapterNo] = true;
+      }
+    }
+    setOpenEras(nextEras);
+    setOpenChapters(nextChapters);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, statusFilter]);
 
   const allErasExpanded =
     visibleGroups.length > 0 &&
     visibleGroups.every(
       (g) =>
-        (isFiltering || openEras[g.era.id]) &&
-        g.chapters.every((ch) => isFiltering || openChapters[ch.chapterNo])
+        Boolean(openEras[g.era.id]) &&
+        g.chapters.every((ch) => Boolean(openChapters[ch.chapterNo]))
     );
 
   const handleToggleAll = () => {
@@ -177,21 +227,22 @@ export function CurriculumTocTree({
     }
   };
 
-  const toggleEraOpen = (eraId: EraId, nextOpen: boolean) => {
-    setOpenEras((prev) => ({ ...prev, [eraId]: nextOpen }));
-    // When opening an era that has no open chapters yet, automatically open its first chapter for convenience
-    if (nextOpen) {
-      const targetGroup = visibleGroups.find((g) => g.era.id === eraId);
-      if (targetGroup && targetGroup.chapters.length > 0) {
-        const anyChOpen = targetGroup.chapters.some((ch) => openChapters[ch.chapterNo]);
-        if (!anyChOpen) {
-          setOpenChapters((prev) => ({
-            ...prev,
-            [targetGroup.chapters[0].chapterNo]: true,
-          }));
-        }
-      }
-    }
+  const handleSummaryToggleEra = (e: React.MouseEvent, eraId: EraId) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setOpenEras((prev) => ({
+      ...prev,
+      [eraId]: !prev[eraId],
+    }));
+  };
+
+  const handleSummaryToggleChapter = (e: React.MouseEvent, chapterNo: number) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setOpenChapters((prev) => ({
+      ...prev,
+      [chapterNo]: !prev[chapterNo],
+    }));
   };
 
   return (
@@ -287,7 +338,7 @@ export function CurriculumTocTree({
           {visibleGroups.map((eraGroup) => {
             const { era, chapters, doneCount, totalCount, questionCount } = eraGroup;
             const eraPct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
-            const isEraOpen = isFiltering ? true : Boolean(openEras[era.id]);
+            const isEraOpen = Boolean(openEras[era.id]);
             const isQuizEraActive =
               mode === 'quiz-filter' &&
               activeQuizEraId === era.id &&
@@ -298,12 +349,11 @@ export function CurriculumTocTree({
                 key={era.id}
                 className={`toc-era-details ${isQuizEraActive ? 'toc-era-details--active' : ''}`}
                 open={isEraOpen}
-                onToggle={(e) => {
-                  if (isFiltering) return;
-                  toggleEraOpen(era.id, (e.currentTarget as HTMLDetailsElement).open);
-                }}
               >
-                <summary className="toc-era-summary">
+                <summary
+                  className="toc-era-summary"
+                  onClick={(e) => handleSummaryToggleEra(e, era.id)}
+                >
                   <div className="toc-era-summary__main">
                     <div className="toc-era-summary__top">
                       <span
@@ -353,9 +403,7 @@ export function CurriculumTocTree({
 
                   <div className="toc-chapter-list">
                     {chapters.map((ch) => {
-                      const isChOpen = isFiltering
-                        ? true
-                        : Boolean(openChapters[ch.chapterNo]);
+                      const isChOpen = Boolean(openChapters[ch.chapterNo]);
                       const chAllDone =
                         era.ready && ch.totalCount > 0 && ch.doneCount === ch.totalCount;
 
@@ -364,16 +412,11 @@ export function CurriculumTocTree({
                           key={ch.chapterNo}
                           className="toc-chapter-details"
                           open={isChOpen}
-                          onToggle={(e) => {
-                            if (isFiltering) return;
-                            const next = (e.currentTarget as HTMLDetailsElement).open;
-                            setOpenChapters((prev) => ({
-                              ...prev,
-                              [ch.chapterNo]: next,
-                            }));
-                          }}
                         >
-                          <summary className="toc-chapter-summary">
+                          <summary
+                            className="toc-chapter-summary"
+                            onClick={(e) => handleSummaryToggleChapter(e, ch.chapterNo)}
+                          >
                             <strong className="toc-chapter-summary__title">
                               {ch.chapterTitle}
                             </strong>

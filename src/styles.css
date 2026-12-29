@@ -545,25 +545,6 @@ iframe {
   border-color: var(--accent);
 }
 
-/* Progressive Enhancement Accordion Animation (<details>) */
-details::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
-}
-
-details:not([open])::details-content {
-  block-size: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  details::details-content {
-    transition: block-size 0.22s ease-in-out, content-visibility 0.22s ease-in-out,
-      display 0.22s ease-in-out;
-    transition-behavior: allow-discrete;
-  }
-}
-
 /* Top Lecture / Quiz Navigator Bar */
 .navigator-bar {
   padding: 0.7rem;

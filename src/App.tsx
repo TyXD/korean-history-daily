@@ -69,7 +69,7 @@ export function App() {
   const [quizSession, setQuizSession] = useState<QuizSessionConfig>({
     modeLabel: '전체 기출',
   });
-  const [roadmapEra, setRoadmapEra] = useState<EraId>('era-2-ancient');
+  const [roadmapEra, setRoadmapEra] = useState<EraId>('era-3-goryeo');
 
   const readyEras = useMemo(() => ERAS.filter((e) => e.ready), []);
 
@@ -907,7 +907,7 @@ export function App() {
                 8대 시대 전체 커리큘럼 (최태성 123강 · 5년분 25회차 기출)
               </h2>
               <p style={{ margin: '0 0 0.75rem', fontSize: '0.83rem', color: 'var(--text-muted)' }}>
-                현재 1~2파트(총 22강) 정제가 완료되어 있으며, 3~8파트는 학습 진도에 맞춰 파트별로 추가 정제할 수 있습니다.
+                현재 1~{readyEras.length}파트(총 {ALL_LECTURES.length}강 · {ALL_QUESTIONS.length}기출) 도해 정제가 완료되어 있으며, 나머지 파트는 학습 진도에 맞춰 파트별로 추가 정제할 수 있습니다.
               </p>
 
               <div className="chip-scroller" role="group" aria-label="시대 파트 선택">

@@ -6,6 +6,7 @@ import era4LecturesRaw from './lectures/era-4-joseon-early.json';
 import era5LecturesRaw from './lectures/era-5-joseon-late.json';
 import era6LecturesRaw from './lectures/era-6-modern-open.json';
 import era7LecturesRaw from './lectures/era-7-colonial.json';
+import era8LecturesRaw from './lectures/era-8-contemporary.json';
 import era1QuestionsRaw from './questions/era-1-prehistoric.json';
 import era2QuestionsRaw from './questions/era-2-ancient.json';
 import era3QuestionsRaw from './questions/era-3-goryeo.json';
@@ -13,6 +14,7 @@ import era4QuestionsRaw from './questions/era-4-joseon-early.json';
 import era5QuestionsRaw from './questions/era-5-joseon-late.json';
 import era6QuestionsRaw from './questions/era-6-modern-open.json';
 import era7QuestionsRaw from './questions/era-7-colonial.json';
+import era8QuestionsRaw from './questions/era-8-contemporary.json';
 import curriculumRaw from './playlist-curriculum.json';
 
 export const ERAS: EraMeta[] = [
@@ -102,7 +104,7 @@ export const ERAS: EraMeta[] = [
     chapterRange: '38강 ~ 40강',
     lectureCount: 12,
     examWeightLabel: '회차당 5~6문항 출제',
-    ready: false,
+    ready: true,
   },
 ];
 
@@ -114,6 +116,7 @@ export const ALL_LECTURES: LectureNote[] = [
   ...(era5LecturesRaw as LectureNote[]),
   ...(era6LecturesRaw as LectureNote[]),
   ...(era7LecturesRaw as LectureNote[]),
+  ...(era8LecturesRaw as LectureNote[]),
 ];
 export const ALL_QUESTIONS: ExamQuestion[] = [
   ...(era1QuestionsRaw as ExamQuestion[]),
@@ -123,6 +126,7 @@ export const ALL_QUESTIONS: ExamQuestion[] = [
   ...(era5QuestionsRaw as ExamQuestion[]),
   ...(era6QuestionsRaw as ExamQuestion[]),
   ...(era7QuestionsRaw as ExamQuestion[]),
+  ...(era8QuestionsRaw as ExamQuestion[]),
 ];
 export const PLAYLIST_CURRICULUM: CurriculumVideo[] = (
   curriculumRaw as CurriculumVideo[]

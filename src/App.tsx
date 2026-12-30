@@ -179,19 +179,111 @@ export function App() {
     return (uncompleted.length ? uncompleted : focusLecturesPool).slice(0, 2);
   }, [focusLecturesPool, studyState.completedLectures]);
 
-  const dailyQuizQuestions = useMemo(() => {
+  const dailyQuizPlan = useMemo(() => {
+    const lectureById = new Map(ALL_LECTURES.map((l) => [l.id, l]));
     const targetLecIds = new Set(recommendedLectures.map((l) => l.id));
-    const priorityUnsolved = focusQuestionsPool.filter(
+    const completedSet = new Set(studyState.completedLectures);
+    const minRecPlaylistIdx = recommendedLectures.length
+      ? Math.min(...recommendedLectures.map((l) => l.playlistIndex))
+      : Infinity;
+
+    const getPlaylistIdx = (lecId: string) =>
+      lectureById.get(lecId)?.playlistIndex ?? 9999;
+
+    const isLearnedOrEarlier = (lecId: string) =>
+      completedSet.has(lecId) || getPlaylistIdx(lecId) < minRecPlaylistIdx;
+
+    // 1) Today's recommended lectures direct unsolved questions
+    const directUnsolved = focusQuestionsPool.filter(
       (q) => targetLecIds.has(q.linkedLectureId) && !studyState.questionAttempts[q.id]
     );
-    const otherUnsolved = focusQuestionsPool.filter(
-      (q) => !targetLecIds.has(q.linkedLectureId) && !studyState.questionAttempts[q.id]
+
+    // 2) Already-learned or earlier progress review unsolved questions (prioritized BEFORE unlearned future chapters!)
+    const earlierInFocusUnsolved = focusQuestionsPool
+      .filter(
+        (q) =>
+          !targetLecIds.has(q.linkedLectureId) &&
+          !studyState.questionAttempts[q.id] &&
+          isLearnedOrEarlier(q.linkedLectureId)
+      )
+      .sort(
+        (a, b) =>
+          getPlaylistIdx(b.linkedLectureId) - getPlaylistIdx(a.linkedLectureId)
+      );
+
+    const earlierGlobalUnsolved = ALL_QUESTIONS.filter(
+      (q) =>
+        !targetLecIds.has(q.linkedLectureId) &&
+        !studyState.questionAttempts[q.id] &&
+        isLearnedOrEarlier(q.linkedLectureId) &&
+        !earlierInFocusUnsolved.some((x) => x.id === q.id)
+    ).sort(
+      (a, b) =>
+        getPlaylistIdx(b.linkedLectureId) - getPlaylistIdx(a.linkedLectureId)
     );
-    const pool = [...priorityUnsolved, ...otherUnsolved];
-    if (pool.length >= 12) return pool.slice(0, 12);
-    const fallback = focusQuestionsPool.filter((q) => !pool.some((p) => p.id === q.id));
-    return [...pool, ...fallback].slice(0, 12);
-  }, [recommendedLectures, focusQuestionsPool, studyState.questionAttempts]);
+
+    // 3) If still under 12 (e.g., very start of curriculum), supplement with closest upcoming lectures in the era
+    const upcomingEraUnsolved = focusQuestionsPool
+      .filter(
+        (q) =>
+          !targetLecIds.has(q.linkedLectureId) &&
+          !studyState.questionAttempts[q.id] &&
+          !isLearnedOrEarlier(q.linkedLectureId)
+      )
+      .sort(
+        (a, b) =>
+          getPlaylistIdx(a.linkedLectureId) - getPlaylistIdx(b.linkedLectureId)
+      );
+
+    const combinedUnsolved = [
+      ...directUnsolved,
+      ...earlierInFocusUnsolved,
+      ...earlierGlobalUnsolved,
+      ...upcomingEraUnsolved,
+    ];
+
+    let selected = combinedUnsolved.slice(0, 12);
+    if (selected.length < 12) {
+      const selectedIds = new Set(selected.map((q) => q.id));
+      const solvedDirectOrEarlier = [
+        ...focusQuestionsPool.filter((q) => targetLecIds.has(q.linkedLectureId)),
+        ...ALL_QUESTIONS.filter((q) => isLearnedOrEarlier(q.linkedLectureId)),
+        ...focusQuestionsPool,
+      ].filter((q) => {
+        if (selectedIds.has(q.id)) return false;
+        selectedIds.add(q.id);
+        return true;
+      });
+      selected = [...selected, ...solvedDirectOrEarlier].slice(0, 12);
+    }
+
+    let directCount = 0;
+    let reviewCount = 0;
+    let aheadSupplementCount = 0;
+    for (const q of selected) {
+      if (targetLecIds.has(q.linkedLectureId)) {
+        directCount++;
+      } else if (isLearnedOrEarlier(q.linkedLectureId)) {
+        reviewCount++;
+      } else {
+        aheadSupplementCount++;
+      }
+    }
+
+    return {
+      questions: selected,
+      directCount,
+      reviewCount,
+      aheadSupplementCount,
+    };
+  }, [
+    recommendedLectures,
+    focusQuestionsPool,
+    studyState.completedLectures,
+    studyState.questionAttempts,
+  ]);
+
+  const dailyQuizQuestions = dailyQuizPlan.questions;
 
   const unresolvedWrongQuestions = useMemo(() => {
     return ALL_QUESTIONS.filter((q) => {
@@ -667,8 +759,14 @@ export function App() {
                       <h3 style={{ fontSize: '0.96rem', marginBlockEnd: '0.25rem' }}>
                         오늘 진도 맞춤 기출 {dailyQuizQuestions.length}문제 풀기
                       </h3>
-                      <p style={{ margin: 0, fontSize: '0.83rem', color: 'var(--text-muted)' }}>
-                        갤럭시 A51 1화면 1문제 카드로 풀고 5선지 오답 해부를 즉시 확인합니다.
+                      <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                        {dailyQuizPlan.directCount === dailyQuizQuestions.length
+                          ? `오늘 추천 강의 직결 기출 ${dailyQuizPlan.directCount}문항으로 구성되었습니다.`
+                          : dailyQuizPlan.aheadSupplementCount === 0
+                            ? `오늘 강의 직결 ${dailyQuizPlan.directCount}문항 + 앞 진도 복습 ${dailyQuizPlan.reviewCount}문항으로 구성되었습니다.`
+                            : dailyQuizPlan.reviewCount > 0
+                              ? `오늘 강의 직결 ${dailyQuizPlan.directCount}문항 + 앞 진도 복습 ${dailyQuizPlan.reviewCount}문항 + 같은 시대 보충 ${dailyQuizPlan.aheadSupplementCount}문항으로 구성되었습니다.`
+                              : `오늘 강의 직결 ${dailyQuizPlan.directCount}문항 + 같은 시대 보충 ${dailyQuizPlan.aheadSupplementCount}문항으로 구성되었습니다.`}
                       </p>
                     </div>
                     <button
@@ -678,6 +776,7 @@ export function App() {
                         setQuizSession({
                           modeLabel: `오늘의 데일리 기출 코스`,
                           customQuestionIds: dailyQuizQuestions.map((q) => q.id),
+                          dailyDirectLectureIds: recommendedLectures.map((l) => l.id),
                         });
                         setActiveTab('quiz');
                         window.scrollTo({ top: 0, behavior: 'smooth' });

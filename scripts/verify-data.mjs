@@ -32,17 +32,17 @@ async function verify() {
   const lecFiles = (await fs.readdir(lecturesDir)).filter((f) => f.endsWith('.json'));
   const qFiles = (await fs.readdir(questionsDir)).filter((f) => f.endsWith('.json'));
 
-  const lectureIds = new Set();
+  const lectureById = new Map();
   let totalLectures = 0;
 
   for (const lf of lecFiles) {
     const list = JSON.parse(await fs.readFile(path.join(lecturesDir, lf), 'utf8'));
     for (const lec of list) {
       totalLectures++;
-      if (!lec.id || lectureIds.has(lec.id)) {
+      if (!lec.id || lectureById.has(lec.id)) {
         errors.push(`[Lecture ${lf}] Duplicate or missing id: ${lec.id}`);
       }
-      lectureIds.add(lec.id);
+      lectureById.set(lec.id, lec);
       if (!lec.youtubeId || !lec.title || !lec.storySections?.length) {
         errors.push(`[Lecture ${lec.id}] Missing youtubeId, title, or storySections`);
       }
@@ -119,8 +119,13 @@ async function verify() {
         });
       }
 
-      if (!lectureIds.has(q.linkedLectureId)) {
+      const linkedLec = lectureById.get(q.linkedLectureId);
+      if (!linkedLec) {
         errors.push(`[Question ${q.id}] Unknown linkedLectureId: ${q.linkedLectureId}`);
+      } else if (linkedLec.eraId !== q.eraId) {
+        errors.push(
+          `[Question ${q.id}] Era mismatch: question eraId="${q.eraId}" vs linkedLecture (${linkedLec.id}) eraId="${linkedLec.eraId}"`
+        );
       }
 
       const imgPath = path.resolve('public', q.imageUrl || '');

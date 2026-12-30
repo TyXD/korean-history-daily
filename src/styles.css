@@ -1640,6 +1640,38 @@ details[open] > .toc-chapter-summary::before {
   border-radius: 99px;
 }
 
+.quiz-source-row {
+  margin-block-end: 0.6rem;
+}
+
+.quiz-source-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.22rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+}
+
+.quiz-source-badge--direct {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 40%, var(--border));
+}
+
+.quiz-source-badge--review {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.quiz-source-badge--supplement {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
+}
+
 .stimulus-figure {
   position: relative;
   margin: 0 0 0.85rem;

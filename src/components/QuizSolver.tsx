@@ -28,6 +28,7 @@ export interface QuizSessionConfig {
   filterEraId?: EraId;
   filterLectureId?: string;
   customQuestionIds?: string[];
+  dailyDirectLectureIds?: string[];
   onlyUnsolved?: boolean;
 }
 
@@ -294,6 +295,44 @@ export function QuizSolver({
   const isBookmarked = Boolean(savedAttempt?.bookmarked);
   const linkedLecture = lectures.find((l) => l.id === currentQ.linkedLectureId);
 
+  const dailySourceInfo = useMemo(() => {
+    const directIds = sessionConfig.dailyDirectLectureIds;
+    if (!directIds?.length) return null;
+    if (directIds.includes(currentQ.linkedLectureId)) {
+      return {
+        kind: 'direct' as const,
+        label: `오늘 강의 직결 · ${
+          linkedLecture
+            ? `${linkedLecture.chapterLabel} ${linkedLecture.title}`
+            : currentQ.linkedLectureId
+        }`,
+      };
+    }
+    const minDirectIdx = Math.min(
+      ...directIds.map(
+        (id) => lectures.find((l) => l.id === id)?.playlistIndex ?? Infinity
+      )
+    );
+    const isReview =
+      completedLectureIds.includes(currentQ.linkedLectureId) ||
+      (linkedLecture?.playlistIndex ?? Infinity) < minDirectIdx;
+
+    return {
+      kind: isReview ? ('review' as const) : ('supplement' as const),
+      label: `${isReview ? '앞 진도 복습 보충' : '같은 시대 보충'} · ${
+        linkedLecture
+          ? `${linkedLecture.chapterLabel} ${linkedLecture.title}`
+          : currentQ.linkedLectureId
+      }`,
+    };
+  }, [
+    sessionConfig.dailyDirectLectureIds,
+    currentQ.linkedLectureId,
+    linkedLecture,
+    lectures,
+    completedLectureIds,
+  ]);
+
   const handlePickChoice = (choiceNum: number) => {
     if (isGraded) return;
     setSessionPicks((prev) => ({ ...prev, [currentQ.id]: choiceNum }));
@@ -465,6 +504,16 @@ export function QuizSolver({
             </button>
           </div>
         </div>
+
+        {dailySourceInfo && (
+          <div className="quiz-source-row">
+            <span
+              className={`quiz-source-badge quiz-source-badge--${dailySourceInfo.kind}`}
+            >
+              {dailySourceInfo.label}
+            </span>
+          </div>
+        )}
 
         {/* Cropped Official Exam Image (Tap to Zoom) */}
         <figure
